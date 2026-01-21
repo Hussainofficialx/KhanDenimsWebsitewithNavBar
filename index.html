@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Khan</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 1. TOP BLACK PROMOTION BAR */
+        #top-promo {
+            background-color: #000;
+            color: #fff;
+            font-size: 0.75rem; /* text-xs */
+            font-weight: 500;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 0.5rem 0; /* py-2 */
+            letter-spacing: 0.2em; /* tracking-widest */
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* 2. MAIN WHITE NAVIGATION CONTAINER */
+        #main-nav-container {
+            background-color: #fff;
+            border-bottom: 1px solid #f3f4f6; /* border-gray-100 */
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); /* shadow-sm */
+            transition: all 0.3s;
+        }
+
+        /* HEADER SECTION: LOGO AND ICONS */
+        #main-nav-container header {
+            height: 80px;
+            padding-left: 1.5rem; /* px-6 */
+            padding-right: 1.5rem; /* px-6 */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        @media (min-width: 1024px) {
+            #main-nav-container header {
+                padding-left: 3rem; /* lg:px-12 */
+                padding-right: 3rem; /* lg:px-12 */
+            }
+        }
+
+        /* Logo Styling */
+        .ivar-logo {
+            font-family: serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: 0.2em;
+            color: #000;
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+        .ivar-logo span {
+            vertical-align: super;
+        }
+
+        /* Icon Buttons */
+        header button {
+            padding: 0.5rem; /* p-2 */
+            color: #4b5563; /* text-gray-700 */
+            transition: color 0.15s ease-in-out;
+            border-radius: 0.25rem; /* rounded */
+        }
+        header button:hover {
+            color: #000;
+        }
+        header svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* MENU NAVIGATION LINKS */
+        #main-nav-container nav {
+            display: none; /* hidden by default */
+            height: 50px;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem; /* text-sm */
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em; /* tracking-wider */
+        }
+    
+        
+        /* Show menu on large screens */
+        @media (min-width: 1024px) {
+            #main-nav-container nav {
+                display: flex;
+            }
+        }
+        
+        /* New: Container for the main links (the <ul>) */
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex; /* Make the links horizontal */
+            gap: 2rem; /* space-x-8 */
+        }
+
+        /* New: Individual main link item (the <li>) */
+        .nav-item {
+            position: relative; /* CRITICAL: Reference point for absolute submenu */
+            list-style: none;
+        }
+
+        /* Update: Links are inside the new <li> elements */
+        .nav-links .nav-item > a {
+            color: #4b5563; /* text-gray-700 */
+            transition: color 0.15s ease-in-out;
+            display: flex;
+            align-items: center;
+            padding: 0 5px; /* Adjust padding if needed */
+        }
+        .nav-links .nav-item > a:hover {
+            color: #000;
+        }
+        
+        /* Special Prices Link - Re-targeted to the anchor tag */
+        .nav-links .nav-item > a.text-red-600 {
+            color: #dc2626; 
+        }
+        .nav-links .nav-item > a.text-red-600:hover {
+            color: #b91c1c; 
+        }
+
+        /* --- Dropdown Submenu Styles --- */
+        .dropdown-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            /* 1. HIDE by default (using visibility/opacity for smooth transition) */
+            visibility: hidden; 
+            opacity: 0;
+            
+            /* 2. POSITIONING */
+            position: absolute; 
+            top: 100%; /* Place it right below the main link */
+            left: 50%;
+            transform: translateX(-50%); /* Center the dropdown horizontally */
+            
+            /* 3. APPEARANCE */
+            min-width: 200px;
+            background-color: #fff;
+            border: 1px solid #e5e7eb; /* border-gray-200 */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            z-index: 20; /* Ensure it is above other content */
+            transition: visibility 0.3s, opacity 0.3s;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 15px;
+            text-align: left;
+            color: #4b5563;
+            font-size: 0.875rem;
+            text-transform: none; /* Submenu text is standard case */
+            font-weight: 400;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #f3f4f6;
+            color: #000;
+        }
+
+        /* --- Hover Trigger --- */
+        /* SHOW the dropdown when the parent <li> is hovered */
+        .nav-item.has-dropdown:hover > .dropdown-menu {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* STICKY BEHAVIOR CSS */
+        .sticky-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); /* shadow-lg */
+        }
+
+        /* CUSTOM ARROW ICON */
+        .nav-arrow {
+            display: inline-block;
+            margin-left: 0.25rem;
+            width: 0.5rem;
+            height: 0.5rem;
+            transform: rotate(45deg);
+            border-bottom: 1px solid currentColor;
+            border-right: 1px solid currentColor;
+        }
+
+        /* SPACER ELEMENT STYLES (Controlled by JS) */
+        #nav-spacer {
+            transition: height 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+  <div id="top-promo">
+        FREE DELIVERY ON ORDERS OVER 1999!
+    </div>
+
+    <div id="main-nav-container">
+        
+        <header>
+            
+            <div>
+                <button aria-label="Search">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </button>
+            </div>
+
+            <a href="#">
+                <h1 class="ivar-logo">
+                    <span style="font-size: 1.5em;">🪶</span> <span class="align-super">K H A N D E N I M S</span>
+                </h1>
+            </a>
+
+            <div style="display: flex; gap: 1rem;"> <button aria-label="Account">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                </button>
+                <button aria-label="Shopping Cart" style="position: relative;">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <nav>
+            <ul class="nav-links">
+                <li class="nav-item has-dropdown">
+                    <a href="#">SUMMER COLLECTION <span class="nav-arrow"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="men.html">T-Shirts & Polos</a></li>
+                        <li><a href="#">Linen Shirts</a></li>
+                        <li><a href="#">Summer Shorts</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item has-dropdown">
+                    <a href="#">WINTER COLLECTION <span class="nav-arrow"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Jackets</a></li>
+                        <li><a href="#">Sweaters & Hoodies</a></li>
+                        <li><a href="#">Thermal Wear</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#">ACCESSORIES <span class="nav-arrow"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Watches</a></li>
+                        <li><a href="#">Belts</a></li>
+                        <li><a href="#">Bags</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#">BOTTOMS <span class="nav-arrow"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Jeans</a></li>
+                        <li><a href="#">Chinos</a></li>
+                        <li><a href="#">Trousers</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#">FOOTWEAR <span class="nav-arrow"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Sneakers</a></li>
+                        <li><a href="#">Boots</a></li>
+                        <li><a href="#">Sandals</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#">ALL UNDERGARMENTS <span class="nav-arrow"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Boxers</a></li>
+                        <li><a href="#">Socks</a></li>
+                        <li><a href="#">Vests</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="text-red-600">SPECIAL PRICES <span class="nav-arrow"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Clearance</a></li>
+                        <li><a href="#">Last Chance</a></li>
+                        <li><a href="#">Daily Deals</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div id="nav-spacer"></div>
+
+
+<header class="hero-section">
+
+
+        <div class="bodcontent">
+            <div class="cont1"><h1>MEN'S JEANS <br> NEW COLLECTION</h1></div>
+        <div><button class="but1">Shop Now</button></div>
+    </div>
+    </header>
+    <section class="sec1">
+        
+    </section>
+
+
+    <div class="main-container">
+    <div class="box"><Span><i class="fa-solid fa-phone"></i>  Call Us Now<br><br>  03***** <br>  24/7 customer service</Span></div>
+    <div class="box"><span><i class="fa-solid fa-truck"></i> Free Shipping<br><br>We provide free <br>and fast shipping</span></div>
+    <div class="box"><span><i class="fa-solid fa-gift"></i> Gift Certificates <br><br> Send a gift certificate for amount</span></div>
+</div>
+<div class="slider-wrapper">
+    <div class="arrow">&#10094;</div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="your-image-1.jpg" alt="">
+            <div class="content">
+                <h3>Everything<br>A Man Needs</h3>
+                <p>Shirts + Jacket + Jeans<br>Shoes + Gogglers</p>
+                <a href="#">Shop Now →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="your-image-2.jpg" alt="">
+            <div class="content">
+                <small>Toh Deals</small>
+                <h3>Extra<br>20% Off</h3>
+                <a href="#">Shop Now →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="your-image-3.jpg" alt="">
+            <div class="content">
+                <h3>Outfit<br>Combinations</h3>
+                <p>Light Blue Jeans + Dark<br>Blue T-shirt</p>
+                <a href="#">Shop Now →</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="arrow">&#10095;</div>
+</div>
+<br><br>
+<h2 class="bodyh2">MEN'S JEANS AND DENIMS</h2>
+<br><br>
+<div class="mainbodpic1"><img src="mainbodpic.png"></div>
+<br><br>
+<div class="bod2h2"><h2>Best Deals</h2></div>
+<div class="product-slider-wrapper">
+    <div class="arrow">&#10094;</div>
+
+    <div class="product-cards">
+
+        <div class="product-card">
+            <div class="badge">$5<br>off</div>
+            <img src="jean1.jpg" alt="">
+            <h3>AG Tellis Slim Fit Jeans</h3>
+            <p>Bard Slim Straight Stretch Jean</p>
+
+            <div class="price-box">
+                <span class="price">$225.00</span>
+                <span class="old-price">$230.00</span>
+            </div>
+
+            <a href="#" class="shop-btn">SHOP NOW</a>
+        </div>
+
+        <div class="product-card">
+            <div class="badge">$10<br>off</div>
+            <img src="jean2.jpg" alt="">
+            <h3>Rock Revival</h3>
+            <p>Bard Slim Straight Stretch Jean</p>
+
+            <div class="price-box">
+                <span class="price">$275.00</span>
+                <span class="old-price">$285.00</span>
+            </div>
+
+            <a href="#" class="shop-btn">SHOP NOW</a>
+        </div>
+
+        <div class="product-card">
+            <div class="badge">$4<br>off</div>
+            <img src="jean3.jpg" alt="">
+            <h3>BKE</h3>
+            <p>Tyler Straight Stretch Jean</p>
+
+            <div class="price-box">
+                <span class="price">$215.00</span>
+                <span class="old-price">$219.00</span>
+            </div>
+
+            <a href="#" class="shop-btn">SHOP NOW</a>
+        </div>
+
+        <div class="product-card">
+            <div class="badge">$8<br>off</div>
+            <img src="jean4.jpg" alt="">
+            <h3>Departwest</h3>
+            <p>Trouper Stretch Jean</p>
+
+            <div class="price-box">
+                <span class="price">$315.00</span>
+                <span class="old-price">$323.00</span>
+            </div>
+
+            <a href="#" class="shop-btn">SHOP NOW</a>
+        </div>
+
+    </div>
+
+    <div class="arrow">&#10095;</div>
+</div>
+<br><br>
+<div class="divdown"></div>
+<br><br>
+<div class="head3bod"><h2>TOP  SELLER</h2></div><br><br>
+
+<div class="product-slider-wrapper">
+    <div class="arrow">&#10094;</div>
+
+    <div class="product-cards">
+
+        <div class="product-card">
+            <div class="badge">$5<br>off</div>
+            <img src="jean1.jpg" alt="">
+            <h3>AG Tellis Slim Fit Jeans</h3>
+            <p>Bard Slim Straight Stretch Jean</p>
+
+            <div class="price-box">
+                <span class="price">$225.00</span>
+                <span class="old-price">$230.00</span>
+            </div>
+
+            <a href="#" class="shop-btn">SHOP NOW</a>
+        </div>
+
+        <div class="product-card">
+            <div class="badge">$10<br>off</div>
+            <img src="jean2.jpg" alt="">
+            <h3>Rock Revival</h3>
+            <p>Bard Slim Straight Stretch Jean</p>
+
+            <div class="price-box">
+                <span class="price">$275.00</span>
+                <span class="old-price">$285.00</span>
+            </div>
+
+            <a href="#" class="shop-btn">SHOP NOW</a>
+        </div>
+
+        <div class="product-card">
+            <div class="badge">$4<br>off</div>
+            <img src="jean3.jpg" alt="">
+            <h3>BKE</h3>
+            <p>Tyler Straight Stretch Jean</p>
+
+            <div class="price-box">
+                <span class="price">$215.00</span>
+                <span class="old-price">$219.00</span>
+            </div>
+
+            <a href="#" class="shop-btn">SHOP NOW</a>
+        </div>
+
+        <div class="product-card">
+            <div class="badge">$8<br>off</div>
+            <img src="jean4.jpg" alt="">
+            <h3>Departwest</h3>
+            <p>Trouper Stretch Jean</p>
+
+            <div class="price-box">
+                <span class="price">$315.00</span>
+                <span class="old-price">$323.00</span>
+            </div>
+
+            <a href="#" class="shop-btn">SHOP NOW</a>
+        </div>
+
+    </div>
+
+    <div class="arrow">&#10095;</div>
+</div>
+<br><br>
+<div class="boddiv4"><h2>OUTFIT COMBINATIONS</h2></div>
+<br><br>
+<div class="boddiv5"><img src="botbodypic.png"></div>
+<br><br>
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+                <li>Help & FAQs</li>
+                <li>Returns</li>
+                <li>Order Tracking</li>
+                <li>Shipping & Delivery</li>
+                <li>Change Region</li>
+                <li>Store Locator</li>
+                <li>Size Charts</li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>About Kraze</h3>
+            <ul>
+                <li>About Us</li>
+                <li>Careers</li>
+                <li>Investor Relations</li>
+                <li>Affiliates</li>
+                <li>Product Recalls</li>
+                <li>Business Development</li>
+                <li>Site Map</li>
+                <li>Developers</li>
+                <li>Corporate Sales</li>
+            </ul>
+        </div>
+
+        <div class="footer-section newsletter">
+            <h3>Sign Up for Our Newsletter</h3>
+
+            <div class="newsletter-box">
+                <input type="email" placeholder="Email Address">
+                <button>Subscribe</button>
+            </div>
+
+            <div class="social-icons">
+                <span>📘</span>
+                <span>🐦</span>
+                <span>💼</span>
+                <span>▶️</span>
+                <span>📡</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="top-btn">TOP</div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2019.kraze.ca</p>
+
+        <div class="payments">
+            <img src="visa.png" alt="">
+            <img src="paypal.png" alt="">
+            <img src="discover.png" alt="">
+            <img src="amazon.png" alt="">
+            <img src="maestro.png" alt="">
+            <img src="mastercard.png" alt="">
+        </div>
+    </div>
+
+</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const topPromoBar = document.getElementById('top-promo');
+            const mainNavContainer = document.getElementById('main-nav-container');
+            const navSpacer = document.getElementById('nav-spacer');
+            
+            let navHeight = 0; // Height of the white bar
+            let totalInitialHeight = 0; // Height of black + white bars
+
+            // Use an observer to get correct heights after styles are applied
+            const resizeObserver = new ResizeObserver(entries => {
+                for (let entry of entries) {
+                    // Recalculate heights if dimensions change
+                    const promoHeight = topPromoBar.offsetHeight;
+                    navHeight = mainNavContainer.offsetHeight;
+                    totalInitialHeight = promoHeight + navHeight;
+                    
+                    // Initial spacer setup (hidden, but correct size)
+                    navSpacer.style.height = `${totalInitialHeight}px`;
+                    navSpacer.style.display = 'none';
+                    
+                    // Run scroll handler in case user loaded the page scrolled down
+                    handleScroll();
+                }
+            });
+
+            // Observe the elements to ensure we capture their correct computed height
+            resizeObserver.observe(topPromoBar);
+            resizeObserver.observe(mainNavContainer);
+
+            // Define the scroll handler function
+            const handleScroll = () => {
+                const scrollY = window.scrollY;
+                
+                // Only run if we have calculated the heights
+                if (totalInitialHeight === 0) return;
+
+                if (scrollY > topPromoBar.offsetHeight) {
+                    // When scrolled past the entire original navigation block:
+                    
+                    // 1. Make the main nav fixed/sticky (using the CSS class)
+                    mainNavContainer.classList.add('sticky-nav');
+                    
+                    // 2. Hide the top bar (by moving it out of view)
+                    topPromoBar.style.transform = 'translateY(-100%)';
+                    
+                    // 3. Activate the spacer to prevent content jump. Spacer height is set to white bar height.
+                    navSpacer.style.height = `${navHeight}px`;
+                    navSpacer.style.display = 'block';
+
+                } else {
+                    // When scrolling near or at the top of the page:
+                    
+                    // 1. Remove fixed/sticky styles
+                    mainNavContainer.classList.remove('sticky-nav');
+
+                    // 2. Show the top bar 
+                    topPromoBar.style.transform = 'translateY(0)';
+                    
+                    // 3. Hide the spacer. The navigation is now in the document flow.
+                    navSpacer.style.display = 'none';
+                    navSpacer.style.height = '0px'; 
+                }
+            };
+
+            // Attach the scroll handler to the window
+            window.addEventListener('scroll', handleScroll);
+        });
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,623 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+
+.top-nav {
+    background-color: #f8f7f4;
+    padding: 8px 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content:flex-end;
+
+    align-items: center;
+    gap: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    overflow: hidden;
+    
+}
+.subnav{
+    display: flex;
+    flex-direction: row;
+
+}
+
+.top-nav i {
+    margin-right: 6px;
+}
+
+.top-nav div {
+    cursor: pointer;
+}
+
+
+/* MAIN NAVBAR */
+/* MAIN NAV CONTAINER */
+.main-nav {
+ font-weight: bold;
+position: fixed;
+ top: 30px;
+ left: 0;
+width:100%;
+ height: auto; /* Keeping height:auto */
+ display: flex;
+ /* Changed to space-between to push logo left and menu right */
+ justify-content: space-between;
+ font-size: larger;
+ align-items: center;
+ /* Adjusted padding to control space on the left and right */
+ padding: 15px 30px; /* Top/Bottom: 15px, Left/Right: 30px (Less space than before) */
+ z-index: 100;
+ background: rgba(0, 0, 0, 0.4);
+ backdrop-filter: blur(4px);
+ font-family: 'Anton', sans-serif;
+  color: beige;
+ /* Removed conflicting padding-right/left */
+}
+
+/* LOGO ADJUSTMENTS */
+.logo1 {
+ /* Adjusted size to be smaller for better integration */
+ width: 100px; 
+ height: 120px; /* Increased height to allow for overlapping */
+ z-index: 1001; /* Higher z-index than .main-nav to ensure it overlaps */
+ border-radius: 20px;
+ /* Use position: relative and negative margin to make it overlap the main-nav container */
+ position: relative; 
+ margin-top: -30px; /* Pulls the logo up (overlaps the top) */
+ margin-bottom: -30px; /* Extends the logo downwards (overlaps the bottom) */
+}
+
+
+/* MENU LIST (RIGHT SIDE) */
+.main-nav .menu {
+list-style: none;
+display: flex;
+/* Changed from justify-content: center to flex-end to align items to the right */
+justify-content: flex-end; 
+align-items: center;
+gap: 30px; /* Slightly reduced gap */
+margin: 0; /* Remove default margin */
+padding: 0; /* Remove default padding */
+/* Added margin-right to ensure a little space on the far right */
+margin-right: 15px; 
+}
+
+/* Specific link alignment fixes */
+.SOC {
+ display: flex;
+ align-items: center; /* Changed from flex-start to center for better vertical alignment */
+ margin: 0; /* Removing conflicting margin values */
+ margin-right: 0; /* Removing conflicting margin-right */
+}
+
+
+/* EMPTY LI SPACES (Removed width/height as they aren't needed with flex layout) */
+.main-nav .menu li {
+ /* These properties were creating fixed-size empty spaces, removing them for cleaner alignment */
+/* width: 60px; 
+    height: 20px; */
+text-decoration: none;
+
+}
+/* ... all other CSS remains the same ... */
+
+/* Remaining CSS below is unchanged */
+
+.indexnav1{
+ text-decoration: none;
+color: beige;
+}
+.indexnav1:hover{
+     transition: 3s;
+ color: #debe0b;
+     text-decoration:underline;
+     cursor: pointer;
+}
+
+.menu li:hover{
+     transition: 3s;
+    color: #debe0b;
+     text-decoration: underline;
+     cursor: pointer;
+}
+/* SEARCH BOX */
+.search-box {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+
+}
+
+.search-box input {
+ padding: 6px 10px;
+ border: none;
+
+background-color: transparent;
+ border-radius: 4px;
+ outline: none;
+ color:black;
+ 
+}
+
+.search-box i {
+cursor: pointer;
+}
+
+.de{
+ padding-left: 4px;
+ margin-left: 4px;
+ margin-right: 10px;
+}
+
+/* Background image area */
+.hero-section {
+    height: 100vh;
+    background-image: url("Gemini_Generated_Image_saugrssaugrssaugkhandenim.png"); /* change this */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+
+}
+
+.bodcontent{
+    font-family: 'Russo One', sans-serif;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+margin-left: 190px;
+color: beige;
+
+}
+
+.but1{
+    width: 200px;
+    height: 60px;
+    border-radius: 90px;
+    border-style: dotted;
+    background-color: transparent;
+    border-color: beige;
+    margin-right: 35px;
+    margin-top: 8px;
+    color: beige;
+    font-size: 1.2em;
+
+}
+
+.but1:hover{
+    transition:   0.5s;
+    background-color: #9a8b8b;
+    color: #555;
+    border-color: #555;
+       
+}
+.but1:active{
+    
+  transition: 0s;
+    background-color: #0d5362;
+    color: #ffffff;
+    border-color: #0d5362;
+
+    
+}
+
+
+.main-container {
+    display: flex;
+    justify-content: space-between; /* space between boxes */
+                        /* extra spacing */
+                   /* space inside main container */
+}
+
+.box {
+    background-color: #F3F3F3;
+    height:25vh;
+    flex: 1;                        /* all three equal width */
+    border: 1px solid black;
+    padding: 40px;                  /* space for content */
+    display: flex;
+    justify-content: center;        /* center horizontally */
+    align-items: center;            /* center vertically */
+    font-size: 18px;
+}
+/* Center the whole section */
+.slider-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* Left-right arrows */
+.arrow {
+    font-size: 40px;
+    cursor: pointer;
+    color: #2c3e50;
+}
+
+/* Cards container */
+.cards {
+    display: flex;
+    gap: 25px;
+    max-width: 1100px;   /* prevents overlap */
+    width: 100%;
+    justify-content: center;
+}
+
+/* Individual card */
+.card {
+    display: flex;
+    width: 330px;
+    height: 180px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Image on left */
+.card img {
+    width: 50%;
+    object-fit: cover;
+}
+
+/* Content on right */
+.content {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.3;
+}
+
+.content h3 {
+    margin: 0 0 5px;
+    color: #0d3b66;
+    font-size: 18px;
+}
+
+.content p,
+.content small {
+    font-size: 14px;
+    color: #777;
+}
+
+.content a {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #0d3b66;
+    text-decoration: none;
+    font-weight: bold;
+}
+.bodyh2{
+    display: flex;
+    justify-content: center;
+}
+
+
+.mainbodpic1{
+    display: flex;
+    justify-content: center;
+
+}
+
+.bod2h2{
+    display: flex;
+    justify-content: center;
+}
+/* Center the whole slider */
+.product-slider-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* Arrows */
+.arrow {
+    font-size: 40px;
+    cursor: pointer;
+    color: #2c3e50;
+}
+
+/* Card container */
+.product-cards {
+    display: flex;
+    gap: 25px;
+    max-width: 1200px;   /* prevents overlap */
+    width: 100%;
+    justify-content: center;
+}
+
+/* Product card */
+.product-card {
+    width: 250px;
+    padding: 16px;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Sale badge */
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 55px;
+    height: 55px;
+    background: #0a3d62;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 14px;
+    text-align: center;
+}
+
+/* Img styling */
+.product-card img {
+    width: 140px;
+    height: auto;
+    margin: 10px 0;
+}
+
+/* Text */
+.product-card h3 {
+    font-size: 16px;
+    margin: 8px 0 3px;
+    font-weight: 600;
+    color: #0d3b66;
+}
+
+.product-card p {
+    font-size: 13px;
+    color: #777;
+    margin: 0;
+}
+
+/* Prices */
+.price-box {
+    margin: 12px 0;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+}
+
+.old-price {
+    margin-left: 8px;
+    font-size: 14px;
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* Button */
+.shop-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 0;
+    width: 120px;
+    background: #0d3b66;
+    color: white;
+    font-size: 13px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.divdown{
+ /* background-image: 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");
+  background-size: cover; */
+  background-image: url("2bod.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  height:60vh;
+}
+
+
+.head3bod{
+    display: flex;
+    justify-content: center;
+}
+
+
+.boddiv4{
+    display: flex;
+    justify-content: center;
+}
+
+.boddiv5{
+    display: flex;
+    justify-content: center;
+}
+.footer {
+    background: #fff;
+    padding: 40px 0;
+    font-family: Arial, sans-serif;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    max-width: 1200px;
+    margin: auto;
+    flex-wrap: wrap; /* prevents overlap */
+}
+
+.footer-section h3 {
+    font-size: 16px;
+    color: #0d3b66;
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section ul li {
+    color: #555;
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+/* Newsletter box */
+.newsletter-box {
+    display: flex;
+    margin: 10px 0;
+}
+
+.newsletter-box input {
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-right: none;
+    width: 150px;
+}
+
+.newsletter-box button {
+    background: #0d3b66;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* Social icons */
+.social-icons span {
+    font-size: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* TOP button */
+.top-btn {
+    margin: 25px auto;
+    width: 70px;
+    background: #0d3b66;
+    color: white;
+    padding: 8px 0;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Footer bottom */
+.footer-bottom {
+    border-top: 1px solid #ccc;
+    margin-top: 20px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+.payments img {
+    width: 45px;
+    margin: 0 5px;
+}
+
+input::placeholder {
+   color: beige;
+}
+/* --- Submenu Base Styles --- */
+/* Show menu on large screens */
+        @media (min-width: 1024px) {
+            #main-nav-container nav {
+                display: flex;
+            }
+        }
+        
+        /* New: Container for the main links (the <ul>) */
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex; /* Make the links horizontal */
+            gap: 2rem; /* space-x-8 */
+        }
+
+        /* New: Individual main link item (the <li>) */
+        .nav-item {
+            position: relative; /* CRITICAL: Reference point for absolute submenu */
+            list-style: none;
+        }
+
+        /* Update: Links are inside the new <li> elements */
+        .nav-links .nav-item > a {
+            color: #4b5563; /* text-gray-700 */
+            transition: color 0.15s ease-in-out;
+            display: flex;
+            align-items: center;
+            padding: 0 5px; /* Adjust padding if needed */
+            text-decoration: none; /* Ensure links aren't underlined */
+        }
+        .nav-links .nav-item > a:hover {
+            color: #000;
+        }
+        
+        /* Special Prices Link - Re-targeted to the anchor tag */
+        .nav-links .nav-item > a.text-red-600 {
+            color: #dc2626; 
+        }
+        .nav-links .nav-item > a.text-red-600:hover {
+            color: #b91c1c; 
+        }
+
+        /* --- Dropdown Submenu Styles --- */
+        .dropdown-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            /* 1. HIDE by default (using visibility/opacity for smooth transition) */
+            visibility: hidden; 
+            opacity: 0;
+            
+            /* 2. POSITIONING */
+            position: absolute; 
+            top: 100%; /* Place it right below the main link */
+            left: 50%;
+            transform: translateX(-50%); /* Center the dropdown horizontally */
+            
+            /* 3. APPEARANCE */
+            min-width: 200px;
+            background-color: #fff;
+            border: 1px solid #e5e7eb; /* border-gray-200 */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            z-index: 20; /* Ensure it is above other content */
+            transition: visibility 0.3s, opacity 0.3s; /* Smooth transition */
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 15px;
+            text-align: left;
+            color: #4b5563;
+            font-size: 0.875rem;
+            text-transform: none; /* Submenu text is standard case */
+            font-weight: 400;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #f3f4f6;
+            color: #000;
+        }
+
+        /* --- Hover Trigger --- */
+        /* SHOW the dropdown when the parent <li> is hovered */
+        .nav-item.has-dropdown:hover > .dropdown-menu {
+            visibility: visible;
+            opacity: 1;
+        }

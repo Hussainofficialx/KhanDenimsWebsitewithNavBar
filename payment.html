@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Product Page</title>
+    <link rel="stylesheet" href="payment.css">
+    <!-- Google Fonts for premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation Bar Placeholder -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <div class="logo">BRAND</div>
+            <ul class="nav-links">
+                <li>Home</li>
+                <li>Shop</li>
+                <li>About</li>
+                <li>Contact</li>
+            </ul>
+            <div class="nav-icons">
+                <span>🔍</span>
+                <span>🛒</span>
+                <span>👤</span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="product-container">
+            <!-- Left Column: Image Gallery -->
+            <div class="gallery">
+                <div class="main-image-container">
+                    <img id="main-image" src="https://placehold.co/600x600/EEE/31343C?text=Product+Image+1" alt="Product Main Image">
+                </div>
+                <div class="thumbnails">
+                    <img class="thumb active" src="https://placehold.co/100x100/EEE/31343C?text=1" alt="Thumb 1" onclick="changeImage(this.src)">
+                    <img class="thumb" src="https://placehold.co/100x100/EEE/31343C?text=2" alt="Thumb 2" onclick="changeImage(this.src)">
+                    <img class="thumb" src="https://placehold.co/100x100/EEE/31343C?text=3" alt="Thumb 3" onclick="changeImage(this.src)">
+                    <img class="thumb" src="https://placehold.co/100x100/EEE/31343C?text=4" alt="Thumb 4" onclick="changeImage(this.src)">
+                </div>
+            </div>
+
+            <!-- Right Column: Product Details -->
+            <div class="details">
+                <div class="breadcrumb">Home / Shop / Men / Jackets</div>
+                <h1 class="product-title">Premium Urban Jacket</h1>
+                <div class="rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="review-count">(128 Reviews)</span>
+                </div>
+                <div class="price-container">
+                    <span class="current-price">$129.00</span>
+                    <span class="original-price">$199.00</span>
+                    <span class="discount">-35%</span>
+                </div>
+
+                <p class="short-description">
+                    Experience ultimate comfort and style with our Premium Urban Jacket. Designed for the modern lifestyle, it features water-resistant fabric and a sleek, tailored fit.
+                </p>
+
+                <!-- Options: Color -->
+                <div class="option-group">
+                    <label>Color: <span id="selected-color">Black</span></label>
+                    <div class="color-options">
+                        <div class="color-option selected" style="background-color: #000;" onclick="selectColor('Black', this)"></div>
+                        <div class="color-option" style="background-color: #1a1a7a;" onclick="selectColor('Navy', this)"></div>
+                        <div class="color-option" style="background-color: #556b2f;" onclick="selectColor('Olive', this)"></div>
+                    </div>
+                </div>
+
+                <!-- Options: Size -->
+                <div class="option-group">
+                    <label>Size: <span id="selected-size">M</span></label>
+                    <div class="size-options">
+                        <div class="size-option" onclick="selectSize('S', this)">S</div>
+                        <div class="size-option selected" onclick="selectSize('M', this)">M</div>
+                        <div class="size-option" onclick="selectSize('L', this)">L</div>
+                        <div class="size-option" onclick="selectSize('XL', this)">XL</div>
+                    </div>
+                </div>
+
+                <!-- Quantity & Actions -->
+                <div class="actions-container">
+                    <div class="quantity-selector">
+                        <button onclick="updateQuantity(-1)">-</button>
+                        <input type="text" id="quantity" value="1" readonly>
+                        <button onclick="updateQuantity(1)">+</button>
+                    </div>
+                    <button class="btn btn-primary" onclick="buyNow()">Buy Now</button>
+                    <button class="btn btn-secondary" onclick="addToCart()">Add to Cart</button>
+                </div>
+
+                <!-- Payment Options -->
+                <div class="payment-options">
+                    <p>Guaranteed Safe Checkout</p>
+                    <div class="payment-icons">
+                        <span class="pay-icon" title="Visa">💳 Visa</span>
+                        <span class="pay-icon" title="Mastercard">💳 Master</span>
+                        <span class="pay-icon" title="PayPal">🅿️ PayPal</span>
+                        <span class="pay-icon" title="Cash on Delivery">💵 COD</span>
+                    </div>
+                </div>
+
+                <!-- Extra Info -->
+                <div class="extra-info">
+                    <div class="info-item">
+                        <span class="icon">🚚</span>
+                        <div>
+                            <strong>Free Delivery</strong>
+                            <p>Enter your postal code for delivery availability</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">↩️</span>
+                        <div>
+                            <strong>Return Delivery</strong>
+                            <p>Free 30 Days Delivery Returns. Details</p>
+                        </div>
+                    </div>
+                    <div class="qr-section">
+                        <img src="https://placehold.co/80x80/EEE/31343C?text=QR" alt="QR Code">
+                        <p>Scan to download app</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scroll Reveal Section: Product Details -->
+    <section id="product-details" class="scroll-reveal">
+        <div class="section-content">
+            <h2>Product Details</h2>
+            <div class="details-grid">
+                <div class="detail-text">
+                    <h3>Material & Care</h3>
+                    <p>100% Cotton. Machine wash cold with like colors. Do not bleach. Tumble dry low. Warm iron if needed.</p>
+                    <h3>Features</h3>
+                    <ul>
+                        <li>Water-resistant outer shell</li>
+                        <li>Breathable lining</li>
+                        <li>Multiple interior pockets</li>
+                        <li>Adjustable cuffs and hem</li>
+                    </ul>
+                </div>
+                <div class="detail-image">
+                    <img src="https://placehold.co/500x300/EEE/31343C?text=Fabric+Detail" alt="Fabric Detail">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll Reveal Section: Recommended Products -->
+    <section id="recommended-products" class="scroll-reveal">
+        <div class="section-content">
+            <h2>You May Also Like</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://placehold.co/250x300/EEE/31343C?text=Product+A" alt="Product A">
+                    <h4>Classic Tee</h4>
+                    <p>$29.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://placehold.co/250x300/EEE/31343C?text=Product+B" alt="Product B">
+                    <h4>Slim Fit Jeans</h4>
+                    <p>$59.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://placehold.co/250x300/EEE/31343C?text=Product+C" alt="Product C">
+                    <h4>Canvas Sneakers</h4>
+                    <p>$45.00</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://placehold.co/250x300/EEE/31343C?text=Product+D" alt="Product D">
+                    <h4>Leather Belt</h4>
+                    <p>$25.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Placeholder -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>About Us</h3>
+                <p>We provide high quality urban wear for the modern generation.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li>Shipping Policy</li>
+                    <li>Returns & Exchanges</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 BrandName. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

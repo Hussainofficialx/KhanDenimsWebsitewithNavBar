@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="contact.css">
+    <title>Contact Us - Kraze Denim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-nav">
+        <a href="index.html" class="logo-link"><img class="logo-img" src="logo.png" alt="Kraze Denim Logo"></a>
+        
+        <ul class="menu">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="SBC.html">SHOP BY CATEGORY</a></li>
+            <li><a href="Denim.html" class="denim-link">DENIM</a></li>
+            <li><a href="about.html">ABOUT US</a></li>
+            <li><a href="FAQ.html">FAQ</a></li>
+            <li><a href="contact.html" class="active-nav">CONTACT US</a></li>
+
+            <li class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </li>
+        </ul>
+    </nav>
+    
+    <div class="nav-space"></div>
+
+    <div class="contact-container">
+
+        <div class="left-info">
+            <h1 class="page-title">We’d Love to Hear From You</h1>
+            <p class="page-subtitle">Crafted with passion — Just like our denim.</p>
+
+            <div class="info-points">
+                <p><i class="fa-solid fa-check-circle"></i> Premium Denim Quality</p>
+                <p><i class="fa-solid fa-check-circle"></i> Custom Tailored Fits</p>
+                <p><i class="fa-solid fa-check-circle"></i> 24/7 Customer Support</p>
+                <p><i class="fa-solid fa-check-circle"></i> Fast & Secure Deliveries</p>
+            </div>
+
+            <p class="contact-message">
+                Whether you have questions about our jeans, need help with your order,
+                or simply want to share feedback — we’re here for you.
+            </p>
+        </div>
+
+        <div class="contact-form-card">
+            <h2>Send Us a Message</h2>
+
+            <form>
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number (Optional)</label>
+                <input type="text" id="phone" placeholder="Enter your phone number">
+
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Write your message here..." required></textarea>
+
+                <button type="submit" class="send-btn">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer class="main-footer">
+
+        <div class="footer-top">
+
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Help & FAQs</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Change Region</a></li>
+                    <li><a href="#">Store Locator</a></li>
+                    <li><a href="#">Size Charts</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>About Kraze</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Investor Relations</a></li>
+                    <li><a href="#">Affiliates</a></li>
+                    <li><a href="#">Product Recalls</a></li>
+                    <li><a href="#">Business Development</a></li>
+                    <li><a href="#">Site Map</a></li>
+                    <li><a href="#">Developers</a></li>
+                    <li><a href="#">Corporate Sales</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section newsletter">
+                <h3>Sign Up for Our Newsletter</h3>
+
+                <div class="newsletter-input-group">
+                    <input type="email" placeholder="Email Address">
+                    <button class="subscribe-btn">Subscribe</button>
+                </div>
+
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="RSS Feed"><i class="fa-solid fa-rss"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="scroll-to-top-btn">BACK TO TOP</button>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Kraze Denim. All rights reserved.</p>
+
+            <div class="payment-logos">
+                <img src="visa.png" alt="Visa">
+                <img src="paypal.png" alt="PayPal">
+                <img src="discover.png" alt="Discover">
+                <img src="amazon.png" alt="Amazon Pay">
+                <img src="maestro.png" alt="Maestro">
+                <img src="mastercard.png" alt="Mastercard">
+            </div>
+        </div>
+
+    </footer>
+
+    <script>
+        document.querySelector('.scroll-to-top-btn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

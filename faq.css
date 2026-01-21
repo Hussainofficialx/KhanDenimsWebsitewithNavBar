@@ -1,0 +1,282 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+body {
+    background: #e6e9ec; /* denim-inspired light grey */
+    width: 100%;
+}
+
+
+/* MAIN NAVBAR */
+/* MAIN NAV CONTAINER */
+.main-nav {
+ font-weight: bold;
+position: fixed;
+ top: 30px;
+ left: 0;
+width:100%;
+ height: auto; /* Keeping height:auto */
+ display: flex;
+ /* Changed to space-between to push logo left and menu right */
+ justify-content: space-between;
+ font-size: larger;
+ align-items: center;
+ /* Adjusted padding to control space on the left and right */
+ padding: 15px 30px; /* Top/Bottom: 15px, Left/Right: 30px (Less space than before) */
+ z-index: 100;
+ background: rgba(0, 0, 0, 0.4);
+ backdrop-filter: blur(4px);
+ font-family: 'Anton', sans-serif;
+  color: beige;
+ /* Removed conflicting padding-right/left */
+}
+
+/* LOGO ADJUSTMENTS */
+.logo1 {
+ /* Adjusted size to be smaller for better integration */
+ width: 100px; 
+ height: 120px; /* Increased height to allow for overlapping */
+ z-index: 1001; /* Higher z-index than .main-nav to ensure it overlaps */
+ border-radius: 20px;
+ /* Use position: relative and negative margin to make it overlap the main-nav container */
+ position: relative; 
+ margin-top: -30px; /* Pulls the logo up (overlaps the top) */
+ margin-bottom: -30px; /* Extends the logo downwards (overlaps the bottom) */
+}
+
+
+/* MENU LIST (RIGHT SIDE) */
+.main-nav .menu {
+list-style: none;
+display: flex;
+/* Changed from justify-content: center to flex-end to align items to the right */
+justify-content: flex-end; 
+align-items: center;
+gap: 30px; /* Slightly reduced gap */
+margin: 0; /* Remove default margin */
+padding: 0; /* Remove default padding */
+/* Added margin-right to ensure a little space on the far right */
+margin-right: 15px; 
+}
+
+/* Specific link alignment fixes */
+.SOC {
+ display: flex;
+ align-items: center; /* Changed from flex-start to center for better vertical alignment */
+ margin: 0; /* Removing conflicting margin values */
+ margin-right: 0; /* Removing conflicting margin-right */
+}
+
+
+/* EMPTY LI SPACES (Removed width/height as they aren't needed with flex layout) */
+.main-nav .menu li {
+ /* These properties were creating fixed-size empty spaces, removing them for cleaner alignment */
+/* width: 60px; 
+    height: 20px; */
+text-decoration: none;
+
+}
+/* ... all other CSS remains the same ... */
+
+/* Remaining CSS below is unchanged */
+
+.indexnav1{
+ text-decoration: none;
+color: beige;
+}
+.indexnav1:hover{
+     transition: 3s;
+ color: #debe0b;
+     text-decoration:underline;
+     cursor: pointer;
+}
+
+.menu li:hover{
+     transition: 3s;
+    color: #debe0b;
+     text-decoration: underline;
+     cursor: pointer;
+}
+/* SEARCH BOX */
+.search-box {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+
+}
+
+.search-box input {
+ padding: 6px 10px;
+ border: none;
+
+background-color: transparent;
+ border-radius: 4px;
+ outline: none;
+ color:black;
+ 
+}
+
+.search-box i {
+cursor: pointer;
+}
+
+.de{
+ padding-left: 4px;
+ margin-left: 4px;
+ margin-right: 10px;
+}
+
+
+
+/* CONTAINER */
+.faq-container {
+    width: 100%;
+    padding: 40px 80px;
+}
+
+.faq-title {
+    font-size: 3rem;
+    color: #0f1e2f;
+    font-weight: 700;
+}
+
+.faq-subtitle {
+    font-size: 1.1rem;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    color: #445566;
+}
+
+/* FAQ LIST */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* FAQ ITEM */
+.faq-item {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 14px;
+    box-shadow: 0px 3px 20px rgba(0,0,0,0.09);
+    transition: 0.3s;
+    position: relative;
+    cursor: pointer;
+}
+
+.faq-question {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1a2c3f;
+}
+
+/* ANSWER HIDDEN */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: 10px;
+    color: #3a4a56;
+    line-height: 1.5rem;
+    transition: 0.4s ease;
+}
+
+/* HOVER TO REVEAL */
+.faq-item:hover .faq-answer {
+    max-height: 300px;
+    opacity: 1;
+}
+
+.faq-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 30px rgba(0,0,0,0.12);
+}
+.footer {
+    background: #fff;
+    padding: 40px 0;
+    font-family: Arial, sans-serif;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    max-width: 1200px;
+    margin: auto;
+    flex-wrap: wrap; /* prevents overlap */
+}
+
+.footer-section h3 {
+    font-size: 16px;
+    color: #0d3b66;
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section ul li {
+    color: #555;
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+/* Newsletter box */
+.newsletter-box {
+    display: flex;
+    margin: 10px 0;
+}
+
+.newsletter-box input {
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-right: none;
+    width: 150px;
+}
+
+.newsletter-box button {
+    background: #0d3b66;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* Social icons */
+.social-icons span {
+    font-size: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* TOP button */
+.top-btn {
+    margin: 25px auto;
+    width: 70px;
+    background: #0d3b66;
+    color: white;
+    padding: 8px 0;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Footer bottom */
+.footer-bottom {
+    border-top: 1px solid #ccc;
+    margin-top: 20px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+.payments img {
+    width: 45px;
+    margin: 0 5px;
+}

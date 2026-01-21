@@ -1,0 +1,374 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f7f7f7;
+    color: #222;
+}
+
+/* MAIN NAVBAR */
+/* MAIN NAV CONTAINER */
+.main-nav {
+ font-weight: bold;
+position: fixed;
+ top: 30px;
+ left: 0;
+width:100%;
+ height: auto; /* Keeping height:auto */
+ display: flex;
+ /* Changed to space-between to push logo left and menu right */
+ justify-content: space-between;
+ font-size: larger;
+ align-items: center;
+ /* Adjusted padding to control space on the left and right */
+ padding: 15px 30px; /* Top/Bottom: 15px, Left/Right: 30px (Less space than before) */
+ z-index: 100;
+ background: rgba(0, 0, 0, 0.4);
+ backdrop-filter: blur(4px);
+ font-family: 'Anton', sans-serif;
+  color: beige;
+ /* Removed conflicting padding-right/left */
+}
+
+/* LOGO ADJUSTMENTS */
+.logo1 {
+ /* Adjusted size to be smaller for better integration */
+ width: 100px; 
+ height: 120px; /* Increased height to allow for overlapping */
+ z-index: 1001; /* Higher z-index than .main-nav to ensure it overlaps */
+ border-radius: 20px;
+ /* Use position: relative and negative margin to make it overlap the main-nav container */
+ position: relative; 
+ margin-top: -30px; /* Pulls the logo up (overlaps the top) */
+ margin-bottom: -30px; /* Extends the logo downwards (overlaps the bottom) */
+}
+
+
+/* MENU LIST (RIGHT SIDE) */
+.main-nav .menu {
+list-style: none;
+display: flex;
+/* Changed from justify-content: center to flex-end to align items to the right */
+justify-content: flex-end; 
+align-items: center;
+gap: 30px; /* Slightly reduced gap */
+margin: 0; /* Remove default margin */
+padding: 0; /* Remove default padding */
+/* Added margin-right to ensure a little space on the far right */
+margin-right: 15px; 
+}
+
+/* Specific link alignment fixes */
+.SOC {
+ display: flex;
+ align-items: center; /* Changed from flex-start to center for better vertical alignment */
+ margin: 0; /* Removing conflicting margin values */
+ margin-right: 0; /* Removing conflicting margin-right */
+}
+
+
+/* EMPTY LI SPACES (Removed width/height as they aren't needed with flex layout) */
+.main-nav .menu li {
+ /* These properties were creating fixed-size empty spaces, removing them for cleaner alignment */
+/* width: 60px; 
+    height: 20px; */
+text-decoration: none;
+
+}
+/* ... all other CSS remains the same ... */
+
+/* Remaining CSS below is unchanged */
+
+.indexnav1{
+ text-decoration: none;
+color: beige;
+}
+.indexnav1:hover{
+     transition: 3s;
+ color: #debe0b;
+     text-decoration:underline;
+     cursor: pointer;
+}
+
+.menu li:hover{
+     transition: 3s;
+    color: #debe0b;
+     text-decoration: underline;
+     cursor: pointer;
+}
+/* SEARCH BOX */
+.search-box {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+
+}
+
+.search-box input {
+ padding: 6px 10px;
+ border: none;
+
+background-color: transparent;
+ border-radius: 4px;
+ outline: none;
+ color:black;
+ 
+}
+
+.search-box i {
+cursor: pointer;
+}
+
+.de{
+ padding-left: 4px;
+ margin-left: 4px;
+ margin-right: 10px;
+}
+
+/* NAVBAR + FOOTER SPACE */
+.nav-space {
+    height: 100px;
+}
+.footer-space {
+    height: 120px;
+}
+
+/* ---------------- HERO SECTION ----------------- */
+.hero {
+    position: relative;
+    height: 60vh;
+    background: url('logo.png') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.hero-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 20, 20, 0.6);
+}
+
+.hero-title {
+    position: relative;
+    color: white;
+    font-size: 4rem;
+    letter-spacing: 3px;
+    animation: slideDown 1.5s ease-out;
+}
+
+.hero-text {
+    position: relative;
+    color: #ddd;
+    font-size: 1.2rem;
+    margin-top: 10px;
+    animation: fadeUp 2s ease;
+}
+
+/* ---------------- ABOUT SECTION ----------------- */
+.about-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 10%;
+    animation: fadeIn 2s ease;
+}
+
+.about-img {
+    width: 45%;
+    height: 380px;
+    background: url('Gemini_Generated_Image_saugrssaugrssaugkhandenim.png') center/cover no-repeat;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: zoomIn 1.5s ease-out;
+}
+
+.about-content {
+    width: 55%;
+    animation: slideRight 1.5s ease-out;
+}
+
+.about-content h2 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    font-size: 1.15rem;
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+/* ---------------- VISION SECTION ----------------- */
+.vision-section {
+    text-align: center;
+    padding: 70px 10%;
+    background: white;
+    animation: fadeIn 2s ease;
+}
+
+.vision-section h2 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+}
+
+.vision-section p {
+    font-size: 1.1rem;
+    margin-bottom: 45px;
+    color: #444;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    width: 220px;
+    padding: 25px;
+    background: #222;
+    color: #fff;
+    border-radius: 14px;
+    text-align: center;
+    animation: fadeUp 2s ease;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.stat-card h3 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+.footer {
+    background: #fff;
+    padding: 40px 0;
+    font-family: Arial, sans-serif;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    max-width: 1200px;
+    margin: auto;
+    flex-wrap: wrap; /* prevents overlap */
+}
+
+.footer-section h3 {
+    font-size: 16px;
+    color: #0d3b66;
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section ul li {
+    color: #555;
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+/* Newsletter box */
+.newsletter-box {
+    display: flex;
+    margin: 10px 0;
+}
+
+.newsletter-box input {
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-right: none;
+    width: 150px;
+}
+
+.newsletter-box button {
+    background: #0d3b66;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* Social icons */
+.social-icons span {
+    font-size: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* TOP button */
+.top-btn {
+    margin: 25px auto;
+    width: 70px;
+    background: #0d3b66;
+    color: white;
+    padding: 8px 0;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Footer bottom */
+.footer-bottom {
+    border-top: 1px solid #ccc;
+    margin-top: 20px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+.payments img {
+    width: 45px;
+    margin: 0 5px;
+}
+
+input::placeholder {
+   color: beige;
+}
+
+
+/* ---------------- ANIMATIONS ----------------- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideRight {
+    from { transform: translateX(-60px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
